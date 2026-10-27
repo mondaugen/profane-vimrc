@@ -943,8 +943,17 @@ nmap ,g? :!git grep --recurse-submodules -I -n -r 
 function g:OpenFindFileJumpCursor(arg)
     let parts = split(a:arg,':')
     if len(parts) >= 1
+        " i'm too dumb and lazy to figure out string matching yada-yada
+        let relstubs=["../../../../../../../../../","../../../../../../../../","../../../../../../../","../../../../../../","../../../../../","../../../../","../../../","../../","../",""]
+        let findstart=""
+        for stub in relstubs
+            if match(parts[0],stub,0) >= 0
+                let findstart=stub
+                break
+            endif
+        endfor
         let basenamepart = split(parts[0],'[.]/')[-1]
-        let findcmd = 'find -path "*' . basenamepart . '"'
+        let findcmd = 'find ' . findstart . ' -path "*' . basenamepart . '"'
         let fullpaths = systemlist(findcmd)
         if len(fullpaths) > 1
             " only do the song-and-dance if there is more than one file to
