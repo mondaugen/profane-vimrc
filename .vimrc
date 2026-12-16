@@ -1011,3 +1011,6 @@ endfunction
 
 nmap ,ff :1,$!clang-format
     \ -style="{BasedOnStyle: Mozilla, IndentWidth: 4, AlignAfterOpenBracket: true}"<CR>
+
+" The Home key toggles paste mode in insert mode.
+set pastetoggle=<Home>
